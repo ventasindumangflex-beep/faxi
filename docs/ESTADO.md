@@ -11,7 +11,8 @@
 | **Twilio** · perfil de cumplimiento sin aprobar (error 20003) | Trancado | Twilio Trust Hub. **Ningún SMS funciona en producción.** Los testers no pueden entrar |
 | **Video de ubicación en segundo plano** (conductor) | Falta grabar | CEO. Se graba con la cuenta demo de producción |
 | **Enlace de prueba a los 15 testers** (pasajero) | Enviándose | CEO y Virgilio. Los 14 días no empiezan hasta que acepten 12 |
-| **Clave de Google Maps restringida por huella** | Por arreglar | Google Cloud Console. El mapa NO carga con la firma nueva (`E8:7B`). Hay que añadir a la clave de Maps las huellas SHA-1 de la clave de firma de app y de la clave de carga de **las dos** apps, o el mapa fallará también para los testers |
+| **Las apps llevan la clave de Maps equivocada** | **Por arreglar · obliga a recompilar** | La variable `GOOGLE_MAPS_ANDROID_KEY` del entorno *production* de Expo tiene la clave de **Firebase** (`faxi-88d9a`), que solo habilita APIs de Firebase. Verificado el 29-nov: la APK declara `com.google.android.geo.API_KEY` y la única clave de Google que lleva dentro es la de `google-services.json`. **Afecta a las dos apps**, incluida la de pasajeros ya publicada: a los testers no les cargará el mapa. Arreglo: poner la clave de `faxi-maps-android-2` en Expo y **recompilar** (los builds gratis de Expo se renuevan el 1-dic) |
+| Huellas SHA-1 que faltan en la clave de Maps | Por arreglar | Faltan `com.faxi.app` + firma de app, `com.faxi.conductor` + firma de app, y `com.faxi.conductor` + clave de carga. Hace falta, pero **no basta**: sin la clave correcta dentro de la app el mapa falla igual |
 
 **App de pasajeros (com.faxi.app):** publicada en prueba cerrada desde el 17-nov-2026, versión 4 (1.0.0). Ficha completa, 5 capturas, 10 declaraciones. 15 testers en la lista "Probadores". Enlace: `https://play.google.com/apps/testing/com.faxi.app`
 
