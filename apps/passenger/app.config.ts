@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import type { ExpoConfig } from 'expo/config';
 
 const DEV = process.env.APP_VARIANT === 'development';
@@ -10,6 +10,25 @@ const MAPS_KEY = process.env.GOOGLE_MAPS_ANDROID_KEY?.trim().replace(/^['"]+|['"
 if (process.env.EAS_BUILD && process.env.EAS_BUILD_PLATFORM === 'android' && !/^AIza[\w-]{35}$/.test(MAPS_KEY ?? '')) {
   throw new Error('GOOGLE_MAPS_ANDROID_KEY falta o no es una clave de Google (empieza por "AIza" y tiene 39 caracteres). '
     + 'Revísala en expo.dev → Environment variables, en el entorno de este build (ver docs/MAPA_ANDROID.md).');
+}
+
+// La clave de Maps NO puede ser la de Firebase: la que trae google-services.json solo habilita APIs de Firebase y el mapa saldría en blanco.
+// Se compara con todas las claves del archivo (el local o el de la variable de archivo de EAS); si no existe o no se puede leer, se omite.
+if (process.env.EAS_BUILD && process.env.EAS_BUILD_PLATFORM === 'android' && MAPS_KEY) {
+  const firebaseKeys: string[] = [];
+  for (const file of [process.env.GOOGLE_SERVICES_JSON, './google-services.json']) {
+    try {
+      if (!file || !existsSync(file)) continue;
+      for (const c of JSON.parse(readFileSync(file, 'utf8')).client ?? []) {
+        for (const k of c.api_key ?? []) if (typeof k.current_key === 'string') firebaseKeys.push(k.current_key);
+      }
+    } catch { /* archivo ilegible: no se rompe el build por esto */ }
+  }
+  if (firebaseKeys.includes(MAPS_KEY)) {
+    throw new Error('GOOGLE_MAPS_ANDROID_KEY tiene la clave de Firebase (la de google-services.json) en vez de la clave de Google Maps. '
+      + 'La clave de Firebase solo habilita APIs de Firebase y con ella el mapa no carga. '
+      + 'Pon la clave de Maps SDK for Android del proyecto de Google Cloud en expo.dev → Environment variables, en el entorno de este build (ver docs/MAPA_ANDROID.md).');
+  }
 }
 
 // Notificaciones push en Android: Firebase (FCM). Necesita el google-services.json de ESTA app (paquete com.faxi.app):
