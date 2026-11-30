@@ -22,6 +22,21 @@
 
 **Cuenta demo de producción:** existe un conductor demo aprobado (Toyota Corolla 2021, placa A777001) y un pasajero demo. Son números de prueba de Supabase: no envían SMS. **El número y el código no se escriben aquí**; están en Supabase → Authentication → Providers → Phone → *Test phone numbers and OTPs*, y en Play Console → Contenido de la app → Acceso a la app. Borrar las dos cuentas cuando termine la revisión de Google.
 
+### Conductor · dónde quedó el 29-nov por la noche
+
+**Hecho:**
+- Versión 5 (1.0.0) en borrador, llegó a la vista previa. Play detectó los permisos y pidió las dos declaraciones.
+- **Declaración de ubicación en segundo plano: GUARDADA.** Aparece en Completadas con fecha 29-nov. Play aceptó el enlace de YouTube sin error.
+- Video: `https://www.youtube.com/watch?v=It6t5P6Mz_k` (no listado, 30 s, recortado del original de 2:37).
+- Los errores de la versión bajaron de 2 a 1.
+
+**Lo que falta, por orden:**
+1. **Declaración de servicio en primer plano.** El formulario pide marcar casillas. Hay que marcar **dos**: "Actualizaciones de la ubicación en segundo plano" y "Uso compartido de la ubicación iniciado por el usuario". No marcar Navegación, Geovallado ni Otro. El mismo enlace de video en cada una. Razón: el texto ya guardado en la otra declaración menciona los dos usos, y la app hace los dos.
+2. Comprobar que el error que queda desaparece y que el botón de enviar a revisión se habilita.
+3. **Autorización escrita del dueño** para enviar a revisión. Sin eso no se envía.
+
+**Riesgo asumido a conciencia:** el video no muestra el aviso "Uso de tu ubicación" (la app solo lo muestra la primera vez y ya estaba aceptado). Si Google rechaza por eso, hay que borrar los datos de la app, regrabar 30 s y reenviar.
+
 **Límite de gasto:** US$100 al mes hasta que faxi genere dinero (decisión del CEO, 25-nov-2026).
 
 **Auditoría técnica (26-nov-2026).** Verificado: el precio se calcula en el servidor y no se puede manipular desde el teléfono; dos conductores no pueden aceptar el mismo viaje (bloqueo `FOR UPDATE`); la comisión cuadra al centavo; las funciones de admin comprueban `is_admin()` por dentro; un pasajero no ve el viaje de otro. No se encontró ninguna vulnerabilidad crítica.
