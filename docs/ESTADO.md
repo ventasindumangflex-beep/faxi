@@ -22,6 +22,22 @@
 
 **Cuenta demo de producción:** existe un conductor demo aprobado (Toyota Corolla 2021, placa A777001) y un pasajero demo. Son números de prueba de Supabase: no envían SMS. **El número y el código no se escriben aquí**; están en Supabase → Authentication → Providers → Phone → *Test phone numbers and OTPs*, y en Play Console → Contenido de la app → Acceso a la app. Borrar las dos cuentas cuando termine la revisión de Google.
 
+### 🚀 Conductor ENVIADO A REVISIÓN · 29-nov-2026
+
+La versión 5 (1.0.0) de **faxi Conductor** se envió a revisión de Google, con autorización escrita del dueño ("Si lo autorizo envíala").
+
+- Las dos declaraciones de ubicación quedaron guardadas y los dos errores de la versión desaparecieron.
+- Play aceptó el video de YouTube: `https://www.youtube.com/watch?v=It6t5P6Mz_k` (no listado, 30 s).
+- Se enviaron **14 cambios**: la versión, el país (RD), los verificadores, la ficha y "Reanudar el segmento", que activa la pista Alpha.
+- Play quedó en "verificaciones rápidas" (hasta 14 min). Al pasarlas entra en revisión solo.
+- Única advertencia, sin importancia: no hay archivo de desofuscación.
+
+**Riesgo conocido:** el video no muestra el aviso "Uso de tu ubicación" (la app solo lo enseña la primera vez y ya estaba aceptado). Si Google rechaza por eso: borrar datos de la app, regrabar 30 s con el aviso, y reenviar.
+
+**Cuando apruebe**, el enlace para los conductores es `https://play.google.com/apps/testing/com.faxi.conductor`.
+
+---
+
 ### Conductor · dónde quedó el 29-nov por la noche
 
 **Hecho:**
