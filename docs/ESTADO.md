@@ -30,10 +30,12 @@
 - Video: `https://www.youtube.com/watch?v=It6t5P6Mz_k` (no listado, 30 s, recortado del original de 2:37).
 - Los errores de la versión bajaron de 2 a 1.
 
+**Estado al cierre del 29-nov:** las DOS declaraciones quedaron guardadas y los dos errores de la versión 5 desaparecieron. Solo queda confirmar la versión y enviar.
+
 **Lo que falta, por orden:**
-1. **Declaración de servicio en primer plano.** El formulario pide marcar casillas. Hay que marcar **dos**: "Actualizaciones de la ubicación en segundo plano" y "Uso compartido de la ubicación iniciado por el usuario". No marcar Navegación, Geovallado ni Otro. El mismo enlace de video en cada una. Razón: el texto ya guardado en la otra declaración menciona los dos usos, y la app hace los dos.
+1. ~~Declaración de servicio en primer plano~~ · **HECHA.** Marcada la casilla "Uso compartido de la ubicación iniciado por el usuario" con el mismo video. Ojo: "Actualizaciones de la ubicación en segundo plano" NO es una casilla, es el título del grupo.
 2. Comprobar que el error que queda desaparece y que el botón de enviar a revisión se habilita.
-3. **Autorización escrita del dueño** para enviar a revisión. Sin eso no se envía.
+3. ~~Autorización escrita del dueño~~ · **CONCEDIDA el 29-nov-2026**: "Si lo autorizo envíala". Con ella, el agente confirma la versión 5 y pulsa enviar a revisión.
 
 **Riesgo asumido a conciencia:** el video no muestra el aviso "Uso de tu ubicación" (la app solo lo muestra la primera vez y ya estaba aceptado). Si Google rechaza por eso, hay que borrar los datos de la app, regrabar 30 s y reenviar.
 
