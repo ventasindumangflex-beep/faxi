@@ -55,7 +55,7 @@ La versión 5 (1.0.0) de **faxi Conductor** se envió a revisión de Google, con
 
 **Riesgo asumido a conciencia:** el video no muestra el aviso "Uso de tu ubicación" (la app solo lo muestra la primera vez y ya estaba aceptado). Si Google rechaza por eso, hay que borrar los datos de la app, regrabar 30 s y reenviar.
 
-**Límite de gasto:** US$100 al mes hasta que faxi genere dinero (decisión del CEO, 25-nov-2026).
+**Límite de gasto:** US$100 al mes hasta que faxi genere dinero (decisión del CEO, 25-nov-2026). Control de gastos: `docs/GASTOS.md`. **Diciembre va en US$50.99** (Supabase Pro US$43.43 + Google Workspace US$7.56). Ojo: unos US$10 de la factura de Supabase son del proyecto `indumangflex-ai`, que es de otro negocio. El plan Pro **sí incluye respaldos diarios**, así que el riesgo de respaldos que estaba anotado queda cubierto.
 
 **Auditoría técnica (26-nov-2026).** Verificado: el precio se calcula en el servidor y no se puede manipular desde el teléfono; dos conductores no pueden aceptar el mismo viaje (bloqueo `FOR UPDATE`); la comisión cuadra al centavo; las funciones de admin comprueban `is_admin()` por dentro; un pasajero no ve el viaje de otro. No se encontró ninguna vulnerabilidad crítica.
 
