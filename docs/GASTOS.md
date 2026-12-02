@@ -3,6 +3,8 @@
 Techo fijado por el dueño el 25-nov-2026: **US$100 al mes** hasta que faxi genere dinero propio.
 Nadie contrata ni mejora un plan sin su visto bueno, aunque quepa en el techo.
 
+Plan para bajar la factura: `docs/PLAN_GASTOS.md` (ahorro identificado: US$17.56 al mes).
+
 Solo se anota lo **verificado**: un cargo del banco, una factura o una pantalla de facturación.
 Lo estimado va marcado como tal.
 
