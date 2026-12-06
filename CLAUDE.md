@@ -19,10 +19,10 @@ Lee `README.md` y `docs/PLAN_TECNICO.md` antes de cambiar algo.
 - `npx tsc --noEmit -p apps/<app>` para revisar tipos
 - Tests SQL: con el MCP de Supabase, ejecuta `supabase/tests/*.sql`
 
-## Estado (octubre 2026)
-Hecho: migraciones 001–012 (005 ubicación privada + zona real + push automático, 006 solo efectivo, 007 datos del conductor solo durante el viaje, 008 endurecimiento, 009 comisión en efectivo: deuda del conductor, pago semanal los lunes, bloqueo al pasar RD$2,000; pantalla Comisiones en el admin; 010 la cuenta de pago `COMMISSION_PAY_INFO` solo la ven admins y conductores aprobados; 011 INTRANT: vehículo de máximo 15 años con `MAX_VEHICLE_AGE_YEARS` (15 en producción, 0 en faxi-pruebas por la prueba 001), carnet INTRANT y antidoping del conductor, casilla de aceptación de términos con versión y fecha; 012 no se recoge a menos de 200 m de hoteles/zonas de taxis turísticos, lugares en el panel → Zonas), Haina fuera de la zona, login OTP, alta de conductor con documentos, despacho, viaje completo, cobro en efectivo, calificación, push, borrado de cuenta, panel admin, Sentry, íconos, borradores legales (`apps/admin/src/legal/`, servidos en /privacidad, /terminos, /terminos-conductores, /eliminar-cuenta), fichas de tienda (`docs/tiendas/FICHAS.md`).
-Producción (faxi) va por detrás: se pone al día pegando `supabase/PRODUCCION_PEGAR.sql` (ver `docs/PASOS_DEL_DUENO.md`).
-Siguiente: probar en teléfonos reales con un piloto cerrado. Lista por etapas: `docs/LANZAMIENTO.md` (detalle en `docs/PENDIENTES_PRODUCCION.md`). Sitio público: `sitio/` (publicado en https://faxi.netlify.app, dominio propio **faxird.com**; `faxi.com` no es nuestro), generado con `node scripts/build_sitio.mjs` desde `apps/admin/src/legal/`.
+## Estado
+No se escribe aquí. El estado vivo del proyecto está en **`docs/ESTADO.md`**: qué está hecho, qué
+tranca, en qué migración va la base y qué falta para lanzar. Léelo al empezar.
+Gastos y techo: `docs/GASTOS.md`. Trabajar gastando menos tokens: `docs/PROTOCOLO_TOKENS.md`.
 
 ## Reglas fijas de base de datos (no negociables)
 Proyectos Supabase: **faxi** = producción (ref `opehqsltrzhtsqqlctdg`) · **faxi-pruebas** = solo pruebas (ref en `.env` → `SUPABASE_TEST_PROJECT_REF`).

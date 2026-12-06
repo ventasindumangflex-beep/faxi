@@ -1,6 +1,10 @@
 # faxi · Estado del proyecto
 
 > Esta es la verdad del proyecto. Si no está aquí, no pasó. Equipo y cargos: `docs/EQUIPO.md`.
+>
+> **Techo de gasto (6-dic-2026):** US$100 al mes en total (`docs/GASTOS.md`), y de **Claude no sale
+> ni un dólar por encima de los US$20** de la suscripción: los *usage credits* van **apagados**.
+> Protocolo para gastar menos tokens: `docs/PROTOCOLO_TOKENS.md`.
 
 ## 🔴 Tablero al 25-nov-2026
 
@@ -112,6 +116,8 @@ Resumen simple de lo hecho y lo que falta. Detalle técnico en `docs/LANZAMIENTO
   - Al registrar su pago, vuelve a poder conectarse.
 - **Cuentas para pagar la comisión** (Banreservas, Popular, BHD): solo las ven los conductores aprobados. Están cargadas en faxi-pruebas.
 - **Carros de máximo 15 años** (hoy 2011 o más nuevo). El año mínimo sube solo cada año.
+  El límite vive en `MAX_VEHICLE_AGE_YEARS`: **15 en producción, 0 en faxi-pruebas** (lo necesita
+  la prueba 001). Si se cambia en pruebas, la prueba 001 falla.
 - **No se recoge a menos de 200 m de hoteles** de la lista (regla del INTRANT).
 - Privacidad:
   - El pasajero solo ve la ubicación y el teléfono del conductor durante el viaje.
@@ -122,7 +128,12 @@ Resumen simple de lo hecho y lo que falta. Detalle técnico en `docs/LANZAMIENTO
 - **faxi-pruebas** tiene las migraciones **001–020** (30-oct). Probadas: FAXI OK, FAXI MÓVIL OK, 005, 006, 009 (zonas) y 016 (espera) después de la 017, y las nuevas 017 (aeropuerto) y 018 (retención). Huella medida con 001–020: 23 tablas · 80 funciones · 46 políticas · 41 triggers · 57 índices · 4 tareas programadas. Tipos de las 3 apps: OK.
 - **019 (30-oct):** se encontró que cualquier usuario con sesión podía leer la cuenta de pago de las comisiones llamando a `setting_text()`; la 019 cierra `setting_text` y `setting_num`. Probado con FAXI 019 OK.
 - **020 (30-oct):** los archivos de documentos borrados (por la retención 018 o por borrar la cuenta) se encolan y la Edge Function `purge-storage` los quita de Storage cada día. Probada de punta a punta en faxi-pruebas (respuesta 200, archivo borrado, cola marcada). En producción hay que desplegar la función y crear el secreto `faxi_purge_url` (ver `docs/PASOS_DEL_DUENO.md`). Los códigos OTP los maneja Supabase Auth.
-- **Producción no se ha tocado.** Todo lo que necesita está listo en `supabase/PRODUCCION_PEGAR.sql`.
+- **021–025 (26-nov):** rendimiento. La 024 reescribió 19 políticas RLS a `(select auth.uid())` y
+  añadió 15 índices de clave ajena; la 025 filtra el despacho por un recuadro de coordenadas antes
+  de calcular distancias (medido: con 21 conductores en línea, `request_trip` pasaba de 2,75 ms a
+  9,67 ms). Probadas en faxi-pruebas y **aplicadas en producción el 26-nov** con permiso del dueño.
+- Al día de hoy van **001–025**. Huella con 001–025: 24 tablas · 81 funciones · 76 índices.
+- Lo que falta en producción está en `supabase/PRODUCCION_PEGAR.sql` (ver `docs/PASOS_DEL_DUENO.md`).
 
 ### Mapa
 - El código del mapa ya está arreglado:
@@ -134,6 +145,10 @@ Resumen simple de lo hecho y lo que falta. Detalle técnico en `docs/LANZAMIENTO
 
 ### Web, dominio y correo
 - Página web publicada en **faxi.netlify.app**: privacidad, términos, términos de conductores, eliminar cuenta y soporte.
+- El sitio vive en `sitio/` y **se genera** con `node scripts/build_sitio.mjs` desde
+  `apps/admin/src/legal/`. No se edita `sitio/` a mano: se edita el legal y se regenera.
+  (`faxi.com` no es nuestro; el dominio propio es **faxird.com**.)
+- Fichas de las tiendas (textos, capturas, declaraciones): `docs/tiendas/FICHAS.md`.
 - Dominio **faxird.com** comprado y agregado en Netlify.
 - Google Workspace: admin@faxird.com con el alias **soporte@faxird.com**.
 - Recordatorio en tu Google Calendar: **25-oct, pagar Google Workspace** (la prueba gratis vence alrededor del 28-oct).

@@ -1,6 +1,11 @@
 # faxi · Plan para reducir gastos
 
-Escrito el 2-dic-2026. Punto de partida: `docs/GASTOS.md` (diciembre = **US$50.99** de un techo de US$100).
+Escrito el 2-dic-2026. **Cifras corregidas el 6-dic-2026.** Punto de partida: `docs/GASTOS.md`
+(diciembre = **US$70.99** de un techo de US$100).
+
+> **Qué se corrigió:** la base era US$50.99 porque la tabla de gastos no incluía **Claude Pro
+> (US$20)**. El gasto no subió; faltaba anotarlo. El ahorro que identifica este plan no cambia:
+> sigue siendo US$17.56 al mes. Lo que cambia es de cuánto se parte y cuánto queda.
 
 Regla de este documento: cada ahorro dice **cuánto**, **qué hay que hacer** y **qué se pierde**.
 Lo que no está comprobado va marcado como *por confirmar*. Nada se ejecuta sin el visto bueno del dueño.
@@ -12,8 +17,10 @@ Lo que no está comprobado va marcado como *por confirmar*. Nada se ejecuta sin 
 | | Hoy | Después del plan |
 |---|---|---|
 | Supabase | US$43.43 | US$33.43 |
+| Claude Pro | US$20.00 | US$20.00 (no se recorta) |
 | Google Workspace | US$7.56 | US$0 |
-| **Total al mes** | **US$50.99** | **US$33.43** |
+| **Total al mes** | **US$70.99** | **US$53.43** |
+| **Queda del techo de US$100** | US$29.01 | US$46.57 |
 
 **Ahorro: US$17.56 al mes (US$210 al año), sin quitarle nada a la app.**
 
@@ -65,6 +72,12 @@ primero, se cae `soporte@faxird.com` y eso sí es un problema con Google Play.
 ---
 
 ## Lo que conviene NO recortar
+
+**Claude Pro (US$20).** Es la herramienta con la que se construye faxi. Recortar aquí es parar el
+desarrollo, no ahorrar. Lo que sí está puesto es un tope duro: de Claude **no sale ni un dólar por
+encima de los US$20**, con los *usage credits* apagados (pasos en `docs/GASTOS.md`). Para alcanzar
+más horas dentro de esos US$20 el camino no es pagar más, es gastar menos tokens:
+`docs/PROTOCOLO_TOKENS.md`.
 
 **El plan Pro de Supabase (US$25 base).** El plan gratuito no tiene respaldos diarios y pausa los
 proyectos por inactividad. Para una app con viajes reales y dinero de por medio, perder la base de
