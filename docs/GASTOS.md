@@ -16,8 +16,13 @@ Lo estimado va marcado como tal.
 |---|---|---|---|
 | 1-dic | Supabase (plan Pro) | US$43.43 | Cargo Banco Popular |
 | 1-dic | Google Workspace (faxird.com) | US$7.56 | Cargo Banco Popular |
-| | **Total del mes hasta ahora** | **US$50.99** | |
-| | **Queda del techo** | **US$49.01** | |
+| — | Claude Pro | US$20.00 | **Declarado por el dueño el 6-dic; falta ver el cargo** |
+| | **Total del mes hasta ahora** | **US$70.99** | |
+| | **Queda del techo** | **US$29.01** | |
+
+> **Corregido el 6-dic-2026.** Esta tabla no incluía Claude Pro. Se llevaba la cuenta de lo que paga
+> la app y se olvidó la herramienta con la que se construye. El total del mes no era US$50.99: es
+> US$70.99, y del techo de US$100 queda menos de la tercera parte.
 
 ---
 
@@ -38,6 +43,22 @@ organización, o al menos contarlo como gasto de Indumangflex y no de faxi.
 
 El plan Pro **incluye respaldos diarios**. Eso cubre el riesgo de pérdida de datos que estaba anotado
 como pendiente en `docs/ESTADO.md`.
+
+### Claude Pro · US$20.00
+La suscripción con la que se desarrolla faxi. **El techo que fijó el dueño el 6-dic es claro: de
+Claude no debe salir ni un dólar por encima de los US$20 de la suscripción.**
+
+Eso no se cumple solo, hay que apagarlo: Claude cobra aparte con los **créditos de uso** (*usage
+credits*) cuando se pasa del límite del plan. Si están encendidos, se sigue trabajando y se factura
+por fuera. Si están apagados, al llegar al límite simplemente hay que esperar a que se reinicie la
+ventana, y **no se puede gastar más de los US$20**.
+
+Cómo dejarlo blindado (lo hace el dueño, una vez):
+1. En Claude Code, `/usage-credits` → abre Ajustes → Uso en claude.ai.
+2. En **Usage credits**, apagarlos. Si se prefiere dejarlos encendidos por si acaso, poner el
+   **límite de gasto mensual en US$0**.
+3. Comprobar: `/usage` muestra una fila de créditos de uso **solo mientras están encendidos**. Si la
+   fila no aparece, están apagados y el tope está garantizado.
 
 ### Google Workspace · US$7.56
 Correo del dominio `faxird.com` (soporte@faxird.com). Una cuenta.
@@ -76,6 +97,8 @@ US$25, una sola vez, ya pagado. No es gasto recurrente.
 - **Google Cloud:** no hay ningún presupuesto ni alerta configurada (comprobado el 29-nov).
   Hace falta un presupuesto mensual con avisos al 50 %, 90 % y 100 %.
 - **Twilio:** revisar el saldo y poner un tope cuando empiece a enviar mensajes.
+- **Claude:** comprobar con `/usage` que los créditos de uso están apagados (o su límite en US$0).
+  Es la única alarma de esta lista que, bien puesta, hace imposible pasarse.
 - **Supabase:** vigilar el uso cuando empiecen los viajes reales; el Pro incluye una cuota y lo que
   pase de ahí se cobra aparte.
 
