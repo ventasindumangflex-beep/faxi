@@ -231,6 +231,72 @@ nada que esperar.
 
 ---
 
+### Nº 8 · `markitdown` para leer documentos · impacto MEDIO-ALTO · riesgo BAJO
+
+**El problema.** Cuando Claude lee un PDF de forma nativa, lo lee como **imágenes de página**, y una
+imagen cuesta muchísimos más tokens que el mismo texto. Y hay formatos que no puede abrir en
+absoluto: `.docx`, `.pptx`, `.xlsx`, `.msg`, audio, video.
+
+**La solución.** `markitdown` (Microsoft, MIT, gratis, corre local) convierte el archivo a Markdown
+primero, y Claude lee el texto. Ya está instalado y completo en el entorno; el *setup script* lo
+rehace en cada sesión nueva.
+
+```bash
+markitdown archivo.pdf 2>/dev/null          # SIEMPRE con 2>/dev/null
+markitdown archivo.docx 2>/dev/null > /tmp/x.md
+```
+
+**El `2>/dev/null` no es opcional.** Medido el 7-dic: un PDF de 12 páginas escupió ~200 líneas de
+avisos `FontBBox` por stderr. Sin redirigir, esos avisos se comen el contexto que vienes a ahorrar.
+
+**Cuánto ahorra, medido** (7-dic-2026, sobre
+`Guia-3-herramientas-menos-tokens-Claude-Code.pdf`, 12 páginas A4, 1.6 MB):
+
+| Cómo se lee | Tokens |
+|---|---|
+| Nativo, como imágenes de página | ~27,800 |
+| Convertido con `markitdown` | **~6,700** |
+
+**Unas 4 veces menos.** Las dos cifras son **calculadas, no facturadas**: el Markdown por
+caracteres÷4, y la imagen por la fórmula documentada de Anthropic (ancho×alto)÷750, con el lado
+largo reescalado a 1568 px. Sirven para comparar, no como factura.
+
+**Cuándo usarlo:** cualquier PDF de más de 2-3 páginas, y **siempre** para `.docx`, `.pptx`,
+`.xlsx`, `.msg` y audio. Para un PDF de una página con gráficos o un diseño que importa, mejor
+nativo: markitdown da el texto, no lo que se ve.
+
+**Formatos:** PDF · docx · pptx · xlsx · xls · csv · json · xml · HTML · epub · ipynb · zip · RSS ·
+.msg de Outlook · audio y video (wav, mp3, m4a, mp4).
+
+#### Dos advertencias que hay que respetar
+
+**1 · La transcripción de audio manda el audio a Google.** Está en el código instalado,
+`markitdown/converters/_transcribe_audio.py:51` → `recognizer.recognize_google(audio)`. Es la API
+gratis de Google Web Speech: sin clave y sin costo, pero **el audio sale de la máquina**.
+
+> **Regla:** solo material **público** (un TikTok, un video de YouTube, un podcast). **Nunca** una
+> grabación de un cliente o un conductor, una llamada, ni nada con cédulas, licencias o antidoping.
+> Para eso, no se transcribe.
+
+**2 · Por el camino de markitdown, el audio se transcribe como si fuera inglés.**
+`_transcribe_audio.py` no le pasa `language` a `recognize_google`, así que usa el default `en-US` y
+el audio dominicano sale mal. Para español hay que llamar a la librería directamente:
+
+```bash
+# audio en español dominicano (respetando la regla de arriba)
+ffmpeg -nostdin -loglevel error -i ENTRADA.mp4 -ac 1 -ar 16000 /tmp/a.wav -y
+python3 -c "
+import speech_recognition as sr
+r = sr.Recognizer()
+with sr.AudioFile('/tmp/a.wav') as f: a = r.record(f)
+print(r.recognize_google(a, language='es-DO'))"
+```
+
+**Lo que NO se hizo, a propósito: no se instaló `markitdown-mcp`.** Un servidor MCP mete
+definiciones de herramientas en el contexto de **cada** petición, y conectar o quitar un servidor
+MCP **invalida la caché de prompt**: las dos cosas son lo contrario de lo que busca este documento.
+El CLI cuesta **cero** contexto — se llama cuando hace falta y el resto del tiempo no pesa nada.
+
 ## PARTE 3 · Qué reduce el consumo del plan y qué solo reduce el contexto
 
 Su pregunta nº 12, que es la más fina de todas. La respuesta de la documentación:
