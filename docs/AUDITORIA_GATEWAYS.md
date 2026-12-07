@@ -10,6 +10,24 @@
 > único de los dos que preserva la caché. Pero el ahorro no está medido por nadie y el riesgo no es
 > cero. La recomendación está al final.
 
+
+> **Añadido el 7-dic · de dónde salieron estos dos nombres.** El dueño nunca escribió "FreeLLMAPI"
+> ni "OmniRoute": mandó un video sin texto que yo no podía leer, y **deduje** los nombres buscando
+> en internet. El 7-dic, ya con transcripción de audio instalada, se intentó leer el video. Resultó
+> que **el archivo subido está truncado**: de los 47 s que declara el contenedor solo sobreviven
+> **4.3 s**, el gancho de apertura. Lo que se recuperó, por audio y por el texto en pantalla, es:
+>
+> > «¿Sabías que puedes usar **Claude Code** con más de **1.300 millones de tokens gratis al**…»
+>
+> Se corta ahí. **El video nunca llega a nombrar ninguna herramienta.** Así que la identificación
+> sigue **sin confirmar**: lo de "1,300 millones de tokens gratis" encaja con lo que ofrece
+> FreeLLMAPI (juntar los planes gratis de ~34 proveedores), pero eso es parecido, no prueba.
+>
+> **Qué significa para este informe.** Lo auditado es real y las conclusiones sobre esos dos repos
+> se sostienen solas: salen de leer su código, no del video. Lo que no se puede afirmar es que sean
+> las herramientas del video. Si el dueño quiere certeza, lo más barato es que mande el enlace de
+> TikTok o lo vuelva a subir completo.
+
 ## Cómo se auditó
 
 Los dos repos se clonaron en carpetas nuevas y vacías del scratchpad de la sesión, **nunca** dentro
