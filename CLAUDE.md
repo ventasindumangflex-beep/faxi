@@ -4,6 +4,7 @@ Proyecto: **faxi**, plataforma de viajes en Santo Domingo (RD). Moneda DOP, idio
 Lee `README.md` y `docs/PLAN_TECNICO.md` antes de cambiar algo.
 
 ## Reglas
+- **Respuestas: listas cortas y directas.** Nada de parrafadas. El detalle, en los `docs/`.
 - **El servidor manda.** Precio, comisión, estados y despacho se calculan en Postgres. Las apps solo leen tablas (RLS) y escriben con RPC. No dupliques lógica de negocio en el cliente.
 - Nuevas reglas de negocio = **nueva migración** `supabase/migrations/AAAAMMDDHHMMSS_nombre.sql` + test en `supabase/tests/` que termine en `ROLLBACK` y emita un `NOTICE ... OK`. Nunca edites migraciones ya aplicadas.
 - Toda función nueva: `security definer set search_path = public`, `revoke ... from public, anon` y `grant ... to authenticated` explícitos.
