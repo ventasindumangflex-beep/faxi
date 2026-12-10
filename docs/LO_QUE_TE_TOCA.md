@@ -28,7 +28,7 @@ Revisado el 13-oct-2026: el aviso automático de la migración 005 (trigger + Va
 - **Rota la clave `sb_secret_…`** que se pegó en el chat: Supabase → faxi-pruebas → Settings → API Keys.
 - **Google Cloud**: borra la clave de API sin restricción que se vio en una foto y crea otra restringida (Maps: app Android `com.faxi.app`; Places: solo Places API).
 
-## E. Producción (faxi, `opehqsltrzhtsqqlctdg`) — solo con tu visto bueno
+## E. Producción (faxi, `vouoclahvawtduiuqfiv`) — solo con tu visto bueno
 - Comparar la huella con faxi-pruebas ejecutando en el **SQL Editor de faxi** (solo lectura) `supabase/HUELLA_ESQUEMA.sql`: debe dar 20 tablas, 51 funciones, 41 políticas, 29 triggers, 52 índices, 1 job de cron, `false`.
 - `seed.sql` y los tests **nunca** en faxi.
 

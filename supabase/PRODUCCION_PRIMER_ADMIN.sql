@@ -1,4 +1,4 @@
--- SOLO PRODUCCIÓN (faxi, ref opehqsltrzhtsqqlctdg). Crea el primer SUPER_ADMIN del panel.
+-- SOLO PRODUCCIÓN (faxi, ref vouoclahvawtduiuqfiv). Crea el primer SUPER_ADMIN del panel.
 -- Paso 1: Supabase → faxi → Authentication → Users → "Add user" → "Create new user":
 --         correo + contraseña fuerte, marcar "Auto Confirm User".
 -- Paso 2: cambiar el correo de abajo si usaste otro, pegar esto en el SQL Editor y Run.

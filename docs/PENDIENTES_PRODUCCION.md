@@ -62,7 +62,7 @@ Estado al 9-oct-2026. Lo marcado [x] está hecho y probado; lo demás sigue pend
 - **Seguridad:** la clave de Maps se pegó por error en un cuadro de chat; regenerarla antes de producción.
 
 ## Producción (12-oct-2026)
-- **El proyecto de producción `faxi` (ref `opehqsltrzhtsqqlctdg`) NO aparece** en la cuenta de Supabase `ventasindumangflex@gmail.com` (login GitHub `ventasindumangflex-beep`): su única organización `faxi` solo contiene `faxi-pruebas`. Puede estar en otra cuenta, pausado o eliminado. Aún no hay usuarios ni viajes reales, así que no se pierde nada.
+- ~~**El proyecto de producción `faxi` (ref `opehqsltrzhtsqqlctdg`) NO aparece** en la cuenta~~ **RESUELTO el 10-dic-2026.** El proyecto no estaba perdido: se **recreó el 1-nov-2026 con un ref nuevo**, `vouoclahvawtduiuqfiv`. El viejo ref estaba muerto y seguía escrito en `CLAUDE.md`, en `docs/LO_QUE_TE_TOCA.md` y en `supabase/PRODUCCION_PRIMER_ADMIN.sql`; se corrigieron los tres. Comprobado el 10-dic: `ACTIVE_HEALTHY`, Postgres 17, con las **25 migraciones** aplicadas hasta `despacho_por_recuadro` (025). Los tres proyectos (`faxi`, `faxi-pruebas`, `indumangflex-ai`) siguen en la misma organización `jcdlukkqelcxxbbapbga`.
 - **Decisión pendiente del dueño:** (a) localizarlo en otra cuenta, o (b) crear un proyecto de producción nuevo en plan de pago antes del piloto y aplicarle las migraciones 001–004 + cron (primero verificado en pruebas, con visto bueno explícito). Hasta decidir, no se toca ningún proyecto de producción.
 - Mientras tanto `supabase/HUELLA_ESQUEMA.sql` sirve para verificar cualquier proyecto nuevo contra la referencia de faxi-pruebas.
 

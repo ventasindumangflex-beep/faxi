@@ -26,7 +26,7 @@ tranca, en qué migración va la base y qué falta para lanzar. Léelo al empeza
 Gastos y techo: `docs/GASTOS.md`. Trabajar gastando menos tokens: `docs/PROTOCOLO_TOKENS.md`.
 
 ## Reglas fijas de base de datos (no negociables)
-Proyectos Supabase: **faxi** = producción (ref `opehqsltrzhtsqqlctdg`) · **faxi-pruebas** = solo pruebas (ref en `.env` → `SUPABASE_TEST_PROJECT_REF`).
+Proyectos Supabase: **faxi** = producción (ref `vouoclahvawtduiuqfiv`) · **faxi-pruebas** = solo pruebas (ref en `.env` → `SUPABASE_TEST_PROJECT_REF`).
 1. `supabase/seed.sql` y todos los `supabase/tests/*.sql` corren SOLO en faxi-pruebas. Nunca en faxi.
 2. Antes de cualquier comando contra la base de datos, confirmar en voz alta a qué proyecto (ref) se está conectado.
 3. Todo cambio de esquema va primero en faxi-pruebas. Solo cuando las dos pruebas den `FAXI OK` y `FAXI MÓVIL OK` se aplica en faxi, y solo con el visto bueno explícito del dueño.

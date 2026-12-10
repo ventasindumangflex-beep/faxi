@@ -8,6 +8,22 @@
 
 ## 🔴 Tablero al 25-nov-2026
 
+> **Comprobado el 10-dic-2026** (lo que se pudo verificar desde aquí):
+> - **Supabase producción: el ref estaba mal escrito.** No es `opehqsltrzhtsqqlctdg` (ese proyecto
+>   está muerto): es **`vouoclahvawtduiuqfiv`**, recreado el 1-nov. Corregido en `CLAUDE.md`,
+>   `docs/LO_QUE_TE_TOCA.md`, `supabase/PRODUCCION_PRIMER_ADMIN.sql` y `docs/PENDIENTES_PRODUCCION.md`.
+> - **Producción al día:** `ACTIVE_HEALTHY`, 25 migraciones hasta `despacho_por_recuadro` (025).
+>   Avisos de seguridad: ninguno real (las 37 funciones `security definer` son el diseño; las 2
+>   tablas con RLS sin políticas quedan cerradas a la API, que es lo correcto).
+> - **`indumangflex-ai` sigue en la organización de faxi** (`jcdlukkqelcxxbbapbga`): los ~US$10/mes
+>   de `docs/PLAN_GASTOS.md` siguen sin recortarse.
+> - **Expo: sin compilaciones nuevas desde el 18-nov.** Conductor versión 5 (`.aab`) **caduca en
+>   Expo el 18-dic**. La clave de firma equivocada (EA:B6) sigue sin corregir.
+> - **Revisión del conductor: NO SE PUDO COMPROBAR.** El Gmail conectado es `indumangflex@gmail.com`
+>   y no recibe nada de Play Console, Twilio, Supabase ni Expo sobre faxi. Hay que mirarlo en Play
+>   Console a mano.
+
+
 **Lo que tranca todo:**
 
 | Qué | Estado | De quién depende |
