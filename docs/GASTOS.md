@@ -1,9 +1,17 @@
 # faxi · Gastos
 
-Techo fijado por el dueño el 25-nov-2026: **US$100 al mes** hasta que faxi genere dinero propio.
+Techo vigente, fijado por el dueño el **11-dic-2026**: **RD$4,000 al mes** (~US$63) hasta que faxi
+genere dinero propio. ~~Techo anterior: US$100 al mes (25-nov).~~
 Nadie contrata ni mejora un plan sin su visto bueno, aunque quepa en el techo.
 
-Plan para bajar la factura: `docs/PLAN_GASTOS.md` (ahorro identificado: US$17.56 al mes).
+> **La conversión es estimada.** Se usa ~RD$63 por US$1. No hay una tasa verificada en estos docs,
+> así que **las cifras en pesos son aproximadas** y las de dólares son las de la factura.
+
+> **Dato del dueño, sin comprobar (11-dic):** dice que en 3 meses se han ido más de **RD$18,000**.
+> No se puede verificar aquí: **esta tabla solo tiene diciembre.** Faltan octubre y noviembre.
+
+Plan para bajar la factura: `docs/PLAN_GASTOS.md`. Los dos recortes de ahí (−US$17.56) **ya no son
+opcionales**: son lo que hace falta para cumplir el techo nuevo.
 
 Solo se anota lo **verificado**: un cargo del banco, una factura o una pantalla de facturación.
 Lo estimado va marcado como tal.
@@ -17,12 +25,31 @@ Lo estimado va marcado como tal.
 | 1-dic | Supabase (plan Pro) | US$43.43 | Cargo Banco Popular |
 | 1-dic | Google Workspace (faxird.com) | US$7.56 | Cargo Banco Popular |
 | — | Claude Pro | US$20.00 | **Declarado por el dueño el 6-dic; falta ver el cargo** |
-| | **Total del mes hasta ahora** | **US$70.99** | |
-| | **Queda del techo** | **US$29.01** | |
+| | **Total del mes hasta ahora** | **US$70.99** (~RD$4,470) | |
+| | **Techo** | RD$4,000 (~US$63) | |
+| | **Diferencia** | 🔴 **~RD$470 POR ENCIMA** | |
+
+> **Diciembre se pasa del techo nuevo.** No por mucho, pero se pasa. No hay nada que recortar a
+> mitad de mes que lo arregle hacia atrás: los cargos de Supabase y Workspace ya se hicieron el
+> 1-dic. **El techo se cumple a partir de enero**, y solo si se hacen los dos recortes de
+> `docs/PLAN_GASTOS.md`. Con ellos: US$53.43 (~RD$3,370), que sí cabe.
 
 > **Corregido el 6-dic-2026.** Esta tabla no incluía Claude Pro. Se llevaba la cuenta de lo que paga
 > la app y se olvidó la herramienta con la que se construye. El total del mes no era US$50.99: es
-> US$70.99, y del techo de US$100 queda menos de la tercera parte.
+> US$70.99.
+
+---
+
+## Octubre y noviembre 2026 · FALTAN
+
+| Mes | Total | Comprobado en |
+|---|---|---|
+| Octubre 2026 | — | **Falta** |
+| Noviembre 2026 | — | **Falta** |
+
+👤 **Del dueño:** mirar los cargos del Banco Popular de esos dos meses y pasarlos. Sin ellos no se
+puede comparar lo que de verdad se gastó con los ~RD$18,000 que recuerda, ni saber si el gasto
+venía subiendo o bajando.
 
 ---
 

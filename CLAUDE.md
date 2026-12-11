@@ -25,6 +25,9 @@ No se escribe aquí. El estado vivo del proyecto está en **`docs/ESTADO.md`**: 
 tranca, en qué migración va la base y qué falta para lanzar. Léelo al empezar.
 Gastos y techo: `docs/GASTOS.md`. Trabajar gastando menos tokens: `docs/PROTOCOLO_TOKENS.md`.
 
+**Techo de gasto: RD$4,000 al mes** (~US$63, fijado el 11-dic-2026). No se contrata, no se mejora un
+plan y no se activa nada que cobre sin el visto bueno explícito del dueño, aunque quepa en el techo.
+
 ## Reglas fijas de base de datos (no negociables)
 Proyectos Supabase: **faxi** = producción (ref `vouoclahvawtduiuqfiv`) · **faxi-pruebas** = solo pruebas (ref en `.env` → `SUPABASE_TEST_PROJECT_REF`).
 1. `supabase/seed.sql` y todos los `supabase/tests/*.sql` corren SOLO en faxi-pruebas. Nunca en faxi.

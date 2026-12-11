@@ -1,7 +1,16 @@
 # faxi · Plan para reducir gastos
 
 Escrito el 2-dic-2026. **Cifras corregidas el 6-dic-2026.** Punto de partida: `docs/GASTOS.md`
-(diciembre = **US$70.99** de un techo de US$100).
+(diciembre = **US$70.99**).
+
+> ## ⚠️ Esto dejó de ser opcional · 11-dic-2026
+>
+> El dueño bajó el techo de **US$100** a **RD$4,000 al mes (~US$63)**. Con eso, los dos recortes de
+> este documento **son obligatorios**: sin ellos el gasto no cabe en el techo. Diciembre ya se pasa
+> por ~RD$470; el techo se empieza a cumplir en **enero**.
+>
+> Los dos los tiene que hacer el dueño (o su agente con permiso): son cambios de facturación en sus
+> cuentas. **Yo no los ejecuto.**
 
 > **Qué se corrigió:** la base era US$50.99 porque la tabla de gastos no incluía **Claude Pro
 > (US$20)**. El gasto no subió; faltaba anotarlo. El ahorro que identifica este plan no cambia:
@@ -20,12 +29,28 @@ Lo que no está comprobado va marcado como *por confirmar*. Nada se ejecuta sin 
 | Claude Pro | US$20.00 | US$20.00 (no se recorta) |
 | Google Workspace | US$7.56 | US$0 |
 | **Total al mes** | **US$70.99** | **US$53.43** |
-| **Queda del techo de US$100** | US$29.01 | US$46.57 |
+| **En pesos (~RD$63/US$1, estimado)** | ~RD$4,470 | **~RD$3,370** |
+| **Contra el techo de RD$4,000** | 🔴 ~RD$470 por encima | ✅ ~RD$630 de margen |
 
 **Ahorro: US$17.56 al mes (US$210 al año), sin quitarle nada a la app.**
 
 Los dos recortes son de cosas que faxi no necesita: un proyecto de otro negocio y un correo de pago
 que tiene reemplazo gratis.
+
+### El margen que queda es flaco: ~RD$630
+
+Eso es todo lo que hay para los gastos que **todavía no han empezado**. Y el que viene primero es el
+peor: **Twilio**. Cada código SMS se cobra, y en cuanto aprueben el perfil de cumplimiento empieza a
+correr con 15 testers, luego con usuarios reales.
+
+**~RD$630 de margen se los come Twilio en pocos días si nadie pone un tope.** Así que:
+
+👤 **Poner el tope de gasto en Twilio ANTES de que salga el primer SMS**, no después. Es la única
+alarma de esta lista que puede dispararse sin que nadie esté mirando.
+
+El suelo real sin bajar la calidad es **US$53.43**. Para ir por debajo habría que tocar Claude Pro,
+el plan Pro de Supabase o `faxi-pruebas`, y las tres cosas están explicadas abajo en *Lo que conviene
+NO recortar*: las tres cuestan más de lo que ahorran.
 
 ---
 
