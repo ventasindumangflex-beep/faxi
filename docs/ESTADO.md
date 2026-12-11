@@ -30,6 +30,7 @@
 
 | Qué | Estado | De quién depende |
 |---|---|---|
+| **Clave de Places en Expo sin comprobar** | 👤 Del dueño, **antes del siguiente build** | Verificar que `EXPO_PUBLIC_GOOGLE_PLACES_KEY` en Expo es la clave `faxi-places`. Si fuera otra, el buscador de direcciones falla con error de permisos en cuanto haya tráfico. Hoy no se nota porque nadie busca direcciones. Detalle: `docs/MAPA_ANDROID.md` |
 | **Twilio** · perfil de cumplimiento sin aprobar (error 20003) | Trancado | Twilio Trust Hub. **Ningún SMS funciona en producción.** Los testers no pueden entrar |
 | ~~**Video de ubicación en segundo plano** (conductor)~~ | **RESUELTO** | Play aceptó el video de YouTube y **aprobó la app el 1-dic**. No hay que grabar ni regrabar nada |
 | **Verificadores del pasajero** · **6 de 12 aceptaron** (11-dic-2026) | Faltan 6 | CEO y Virgilio. 15 invitados. Los 14 días de Google **no han empezado** |

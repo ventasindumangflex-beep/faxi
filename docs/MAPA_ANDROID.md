@@ -55,3 +55,47 @@ Instala el enlace en el teléfono y abre la app. Google puede tardar hasta 5 min
 ## Después
 - **App del conductor:** cuando exista su build, agrega a esta misma clave otra app Android con `com.faxi.conductor` y la SHA-1 de su proyecto en Expo.
 - **Google Play:** tras la primera subida, agrega la SHA-1 de *Integridad de la app → Clave de firma de apps* (Play vuelve a firmar la app con otra clave).
+
+## Claves de API de `faxi-511103` · inventario del 11-dic-2026
+
+Revisado en solo lectura por el agente del navegador. **Ninguna se modificó.**
+
+| Clave | Restricción | Estado |
+|---|---|---|
+| `faxi-maps-android-2` | Apps Android + 1 API | ✅ Correcta. Es la del mapa |
+| `faxi-places` (8-oct) | Solo Places API (New), **sin restricción por app** | ⚠️ Ver abajo |
+| `faxi-rutas-servidor` (1-nov) | **32 APIs** | ⚠️ Demasiado ancha |
+| `"Copia de faxi-maps-android-2"` (13-oct) | Apps Android + 1 API | 🗑️ Sin uso conocido |
+
+### `faxi-places` · expuesta por diseño
+
+Va dentro de la app del pasajero como `EXPO_PUBLIC_GOOGLE_PLACES_KEY`, y todo lo que empieza por
+`EXPO_PUBLIC_` **viaja en claro dentro del paquete**: cualquiera que extraiga el APK puede sacarla
+y gastar la cuota de Places. No es un descuido, es cómo funciona Expo.
+
+**Su única defensa real es el tope de 6,000 llamadas al día** que se puso el 11-dic (ver
+`docs/GASTOS.md`). Con eso, el daño de una clave robada está acotado a ese tope.
+
+> **A verificar, no comprobado:** entiendo que las restricciones por app Android **no se aplican** a
+> las llamadas HTTP a `places.googleapis.com` (solo a los SDK nativos), y la app llama por HTTP
+> (`apps/passenger/src/places.ts:13`). Si eso es así, esa restricción **no se puede poner** y la
+> cuota es lo único que hay. Conviene confirmarlo en la documentación de Google antes de darlo por
+> cierto.
+
+### Dos cosas recomendadas, **sin hacer**
+
+Las dos son cambios de configuración en Google Cloud y necesitan el visto bueno del dueño:
+
+1. **Estrechar `faxi-rutas-servidor` a Routes API únicamente.** Hoy permite 32 APIs. La función que
+   la usa solo llama a una: `supabase/functions/route/index.ts:47` (`computeRoutes`). Si esa clave
+   se filtrara, hoy abriría 32 puertas en vez de una.
+2. **Borrar `"Copia de faxi-maps-android-2"`.** Lleva desde el 13-oct sin uso conocido. Una clave que
+   nadie usa es solo superficie de ataque.
+
+### Pendiente del dueño
+
+**Comprobar en Expo que `EXPO_PUBLIC_GOOGLE_PLACES_KEY` contiene la clave `faxi-places`.** No se
+puede ver desde el repo: el `.env` no se commitea (regla 4 de `CLAUDE.md`). Si tuviera otra clave
+—por ejemplo la del mapa, que está restringida a Maps SDK for Android— el buscador de direcciones
+fallaría con error de permisos en cuanto hubiera tráfico real. **Hoy no se nota porque nadie busca
+direcciones.** Hay que mirarlo antes del siguiente build.

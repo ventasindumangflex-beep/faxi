@@ -73,6 +73,16 @@ Comprobado en Google Cloud por el agente: gasto del mes en cero.
 **Es el mayor riesgo de gasto futuro.** Con viajes reales, cada cotización y cada ruta cuestan.
 La caché de rutas de 6 horas (migración 022) es lo que más ahorra ahí.
 
+> **Hallazgo del 11-dic que conviene no olvidar.** Routes API estaba topada en **100 solicitudes
+> por día**. El valor por defecto de Google es "Ilimitado", así que ese 100 lo puso alguien, y
+> nadie sabía que estaba. El código hace **4 llamadas a Routes por cotización** (`quote.tsx:26`,
+> `passenger/trip.tsx:50` y `:55`, `driver/trip.tsx:38`), así que **la app se habría quedado sin
+> rutas a las ~25 cotizaciones del día**, el primer día de lanzamiento.
+>
+> Y no se habría visto como una falla: `packages/core/src/api.ts:70-78` atrapa el error a propósito
+> y devuelve `null`, con lo que la app sigue con la línea recta. No habría salido ningún error en
+> pantalla — solo precios peores a partir de media mañana. Ya está en 3,000.
+
 ### Expo · US$0
 Plan gratuito. Los builds de Android se agotaron en noviembre y se renuevan cada mes.
 Si hiciera falta compilar más seguido, habría que pagar, y eso lo decide el dueño.
@@ -101,10 +111,30 @@ US$25, una sola vez, ya pagado. No es gasto recurrente.
   Se puso bajo a propósito: el gasto es US$0, así que **el primer centavo avisa**. Un tope de
   US$100 no serviría de alarma — solo sonaría cuando Maps ya se hubiera comido el techo del mes.
   > **Un presupuesto de Google Cloud NO corta el gasto.** Solo manda un correo. Es una alarma, no
-  > un tope. Lo único que de verdad impide gastar de más en Maps es una **cuota por API**, que es
-  > otra cosa y no está puesta.
-- **Cuota por API en Maps:** **pendiente y sin decidir.** Es el único tope real. No está puesta y
-  no se ha acordado ponerla. No darla por hecha.
+  > un tope. El tope de verdad es la **cuota por API**, que es otra cosa y **ya está puesta** (abajo).
+- **Cuota por API en Maps:** ✅ **HECHA el 11-dic-2026** en `faxi-511103`. Topes diarios:
+
+  | API · cuota | Antes | Ahora |
+  |---|---|---|
+  | Routes API · `ComputeRoutes` por día | **100** | **3,000** |
+  | Places API (New) · autocompletado por día | 175,000 | **6,000** |
+  | Places API (New) · detalle de lugar por día | 125,000 | **6,000** |
+  | Maps 3D SDK for Android | Activada, sin uso | **Desactivada** |
+
+  Siguen activas solo **Maps SDK for Android**, **Places API (New)** y **Routes API**. La
+  geocodificación de Google no está activada y no hace falta: `apps/passenger/src/location.ts:15`
+  usa el geocodificador del propio teléfono (`expo-location`), que no se factura.
+
+  > **Una cuota SÍ corta.** No es una alarma como el presupuesto: cuando se agota, Google rechaza
+  > las llamadas. **Si algún día la app se queda sin rutas o sin buscador de direcciones a media
+  > tarde, lo primero que hay que mirar es esta tabla, no el código.**
+
+  **3,000 y 6,000 son estimaciones, no mediciones.** Con 0 tráfico real no hay nada que medir. Los
+  supuestos fueron ~75 viajes/día y ~225 cotizaciones/día sobre 1,500 usuarios, por 4 llamadas a
+  Routes por cotización. En cuanto haya tráfico de verdad, **estos números se suben, no se bajan**.
+
+  **Las cuotas por minuto no se tocaron** (Routes 30/min, Places autocompletado 12,000/min). La de
+  Routes, 30 por minuto, es la que podría apretar en una hora punta: revisarla con tráfico real.
 - **Twilio:** revisar el saldo y poner un tope cuando empiece a enviar mensajes.
 - **Claude:** comprobar con `/usage` que los créditos de uso están apagados (o su límite en US$0).
   Es la única alarma de esta lista que, bien puesta, hace imposible pasarse.
