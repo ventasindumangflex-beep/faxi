@@ -19,9 +19,11 @@
 >   de `docs/PLAN_GASTOS.md` siguen sin recortarse.
 > - **Expo: sin compilaciones nuevas desde el 18-nov.** Conductor versión 5 (`.aab`) **caduca en
 >   Expo el 18-dic**. La clave de firma equivocada (EA:B6) sigue sin corregir.
-> - **Revisión del conductor: NO SE PUDO COMPROBAR.** El Gmail conectado es `indumangflex@gmail.com`
->   y no recibe nada de Play Console, Twilio, Supabase ni Expo sobre faxi. Hay que mirarlo en Play
->   Console a mano.
+> - ~~**Revisión del conductor: NO SE PUDO COMPROBAR.**~~ **RESUELTO el 11-dic:** Google
+>   **aprobó y publicó** el conductor el **1-dic-2026 a las 3:58 a.m.**, dos días después del envío.
+>   Comprobado en Play Console por el agente del navegador. Ojo para la próxima: el Gmail conectado
+>   es `indumangflex@gmail.com` y **no recibe nada de faxi** (ni Play, ni Twilio, ni Supabase, ni
+>   Expo), así que estas cosas hay que mirarlas en la consola, no en el correo.
 
 
 **Lo que tranca todo:**
@@ -29,7 +31,7 @@
 | Qué | Estado | De quién depende |
 |---|---|---|
 | **Twilio** · perfil de cumplimiento sin aprobar (error 20003) | Trancado | Twilio Trust Hub. **Ningún SMS funciona en producción.** Los testers no pueden entrar |
-| **Video de ubicación en segundo plano** (conductor) | Falta grabar | CEO. Se graba con la cuenta demo de producción |
+| ~~**Video de ubicación en segundo plano** (conductor)~~ | **RESUELTO** | Play aceptó el video de YouTube y **aprobó la app el 1-dic**. No hay que grabar ni regrabar nada |
 | **Enlace de prueba a los 15 testers** (pasajero) | Enviándose | CEO y Virgilio. Los 14 días no empiezan hasta que acepten 12 |
 | ~~Mapa: faltaban huellas SHA-1 en la clave de Maps~~ | **RESUELTO el 30-nov** · comprobado en el teléfono: el mapa carga | La app **sí lleva** la clave correcta (`faxi-maps-android-2`, proyecto `faxi-511103`): comprobado en el manifest de la APK de producción. El mapa fallaba porque a esa clave le faltaban las huellas de firma de Play. Ya se añadieron en Google Cloud. **No hizo falta recompilar.** El dueño confirmó el 30-nov que el mapa carga en el Android de pruebas. |
 | ~~Nota anterior: "las apps llevan la clave de Firebase"~~ | **ERA FALSA** | Se dedujo de buscar la clave solo en ASCII dentro de la APK; el manifest de Android guarda el texto en UTF-16, así que la clave de Maps no apareció en esa búsqueda. Corregido el 29-nov-2026. |
@@ -42,7 +44,7 @@
 
 **Cuenta demo de producción:** existe un conductor demo aprobado (Toyota Corolla 2021, placa A777001) y un pasajero demo. Son números de prueba de Supabase: no envían SMS. **El número y el código no se escriben aquí**; están en Supabase → Authentication → Providers → Phone → *Test phone numbers and OTPs*, y en Play Console → Contenido de la app → Acceso a la app. Borrar las dos cuentas cuando termine la revisión de Google.
 
-### 🚀 Conductor ENVIADO A REVISIÓN · 29-nov-2026
+### ✅ Conductor APROBADO Y PUBLICADO · 1-dic-2026
 
 La versión 5 (1.0.0) de **faxi Conductor** se envió a revisión de Google, con autorización escrita del dueño ("Si lo autorizo envíala").
 
@@ -52,9 +54,11 @@ La versión 5 (1.0.0) de **faxi Conductor** se envió a revisión de Google, con
 - Play quedó en "verificaciones rápidas" (hasta 14 min). Al pasarlas entra en revisión solo.
 - Única advertencia, sin importancia: no hay archivo de desofuscación.
 
-**Riesgo conocido:** el video no muestra el aviso "Uso de tu ubicación" (la app solo lo enseña la primera vez y ya estaba aceptado). Si Google rechaza por eso: borrar datos de la app, regrabar 30 s con el aviso, y reenviar.
+~~**Riesgo conocido:** el video no muestra el aviso "Uso de tu ubicación"...~~ **NO PASÓ.** Google
+aprobó sin objetar el video. **No hay que regrabar nada.** La pista Alpha quedó **Activa** con la
+versión 5 (1.0.0), "Disponible para verificadores específicos".
 
-**Cuando apruebe**, el enlace para los conductores es `https://play.google.com/apps/testing/com.faxi.conductor`.
+**Ya aprobó.** El enlace para los conductores es `https://play.google.com/apps/testing/com.faxi.conductor` y **ya se puede repartir**.
 
 ---
 
