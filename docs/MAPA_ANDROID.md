@@ -64,8 +64,26 @@ Revisado en solo lectura por el agente del navegador. **Ninguna se modificó.**
 |---|---|---|
 | `faxi-maps-android-2` | Apps Android + 1 API | ✅ Correcta. Es la del mapa |
 | `faxi-places` (8-oct) | Solo Places API (New), **sin restricción por app** | ⚠️ Ver abajo |
-| `faxi-rutas-servidor` (1-nov) | **32 APIs** | ⚠️ Demasiado ancha |
-| `"Copia de faxi-maps-android-2"` (13-oct) | Apps Android + 1 API | 🗑️ Sin uso conocido |
+| `faxi-rutas-servidor` (1-nov) | ~~32 APIs~~ → **solo Routes API** | ✅ Estrechada el 11-dic |
+| `"Copia de faxi-maps-android-2"` (13-oct) | Apps Android + 1 API | ⚠️ **EN USO.** No borrar |
+
+### Qué clave lleva cada perfil de Expo · leído el 11-dic
+
+| Proyecto | Variable | Perfil | Clave |
+|---|---|---|---|
+| Pasajero | `EXPO_PUBLIC_GOOGLE_PLACES_KEY` | development, preview | **`faxi-places`** ✅ |
+| Pasajero | `EXPO_PUBLIC_GOOGLE_PLACES_KEY` | **production** | **Oculta (Sensitive) · SIN VERIFICAR** |
+| Pasajero | `GOOGLE_MAPS_ANDROID_KEY` | development, preview | **la "Copia"** |
+| Pasajero | `GOOGLE_MAPS_ANDROID_KEY` | production | Oculta (Sensitive) |
+| Conductor | `EXPO_PUBLIC_GOOGLE_PLACES_KEY` | solo preview | **`faxi-places`** ✅ |
+| Conductor | `GOOGLE_MAPS_ANDROID_KEY` | los tres perfiles | Ocultas (Sensitive) |
+
+Que el conductor no tenga clave de Places en development ni production **no es un fallo**: el
+conductor no usa Places. Comprobado — ningún archivo de `apps/driver/` menciona `places`.
+
+Las claves del mapa en production están ocultas, pero **el mapa de producción carga**: comprobado
+en un teléfono el 30-nov (`docs/ESTADO.md:37`). Se dan por buenas **por comportamiento observado**,
+no por lectura.
 
 ### `faxi-places` · expuesta por diseño
 
@@ -82,20 +100,42 @@ y gastar la cuota de Places. No es un descuido, es cómo funciona Expo.
 > cuota es lo único que hay. Conviene confirmarlo en la documentación de Google antes de darlo por
 > cierto.
 
-### Dos cosas recomendadas, **sin hacer**
+### `faxi-rutas-servidor` · ✅ estrechada a Routes API el 11-dic
 
-Las dos son cambios de configuración en Google Cloud y necesitan el visto bueno del dueño:
+Pasó de **32 APIs permitidas a 1**. Si esa clave se filtrara, antes abría 32 puertas; ahora, una.
 
-1. **Estrechar `faxi-rutas-servidor` a Routes API únicamente.** Hoy permite 32 APIs. La función que
-   la usa solo llama a una: `supabase/functions/route/index.ts:47` (`computeRoutes`). Si esa clave
-   se filtrara, hoy abriría 32 puertas en vez de una.
-2. **Borrar `"Copia de faxi-maps-android-2"`.** Lleva desde el 13-oct sin uso conocido. Una clave que
-   nadie usa es solo superficie de ataque.
+Se verificó primero en el código que no hubiera una segunda API que quedara bloqueada en silencio:
+`computeRoutes` (`supabase/functions/route/index.ts:47`) es el **único** `fetch` a Google de toda la
+carpeta `supabase/functions/`. Las otras dos funciones (`purge-storage`, `send-push`) no llaman a
+Google. La clave vive solo como secreto `GOOGLE_ROUTES_KEY` (`route/index.ts:43`), nunca en una app.
+
+**Cómo confirmar que sigue funcionando:** con la primera cotización real, mirar que la respuesta diga
+`source: 'google'` y no `cache` (hay caché de 6 h, `route/index.ts:38-41`). Un **502 con
+`fallback: true`** (`:58`) significaría que Google rechaza la clave — y **no se vería en pantalla**,
+porque la app sigue con la línea recta. No se puede probar sin sesión de usuario (`:33-35`).
+
+### ❌ `"Copia de faxi-maps-android-2"` · NO se borra
+
+~~El 11-dic recomendé borrarla por estar "sin uso conocido".~~ **Era un error.** La lectura de Expo
+lo desmintió el mismo día: esa clave es la que usa `GOOGLE_MAPS_ANDROID_KEY` en
+**development y preview del pasajero**. Borrarla **rompe los builds de prueba**. Se queda.
+
+Me equivoqué porque di por "sin uso" lo que solo era "sin uso **que yo pudiera ver**": las variables
+de Expo no están en el repo y no las había leído. No es lo mismo.
+
+**Propuesta pendiente, sin hacer** (es un cambio en Expo y lo decide el dueño): apuntar
+`GOOGLE_MAPS_ANDROID_KEY` de development y preview del pasajero a **`faxi-maps-android-2`**, la misma
+que usa producción, y **solo después** borrar la copia. Hoy los builds de prueba y los de producción
+llevan claves distintas, que es de donde salieron los líos de mapa de octubre.
 
 ### Pendiente del dueño
 
-**Comprobar en Expo que `EXPO_PUBLIC_GOOGLE_PLACES_KEY` contiene la clave `faxi-places`.** No se
-puede ver desde el repo: el `.env` no se commitea (regla 4 de `CLAUDE.md`). Si tuviera otra clave
-—por ejemplo la del mapa, que está restringida a Maps SDK for Android— el buscador de direcciones
-fallaría con error de permisos en cuanto hubiera tráfico real. **Hoy no se nota porque nadie busca
-direcciones.** Hay que mirarlo antes del siguiente build.
+**Revelar en Expo `EXPO_PUBLIC_GOOGLE_PLACES_KEY` del perfil `production` del pasajero y comprobar
+que es la de `faxi-places`**. Es el único perfil que queda sin verificar, y
+es **el que va a la tienda**. En development y preview ya se comprobó el 11-dic: coinciden.
+
+Solo el dueño puede hacerlo: la variable está marcada **Sensitive** y no se puede leer sin revelarla.
+
+Si llevara otra clave —por ejemplo la del mapa, restringida a Maps SDK for Android— el buscador de
+direcciones fallaría con error de permisos en cuanto hubiera tráfico real. **Hoy no se nota porque
+nadie busca direcciones.** Hay que mirarlo antes del siguiente build.

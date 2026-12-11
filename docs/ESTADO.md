@@ -10,7 +10,7 @@
 
 > **Comprobado el 10-dic-2026** (lo que se pudo verificar desde aquí):
 > - **Supabase producción: el ref estaba mal escrito.** No es `opehqsltrzhtsqqlctdg` (ese proyecto
->   está muerto): es **`vouoclahvawtduiuqfiv`**, recreado el 1-nov. Corregido en `CLAUDE.md`,
+>   está muerto): es **`el ref de faxi`**, recreado el 1-nov. Corregido en `CLAUDE.md`,
 >   `docs/LO_QUE_TE_TOCA.md`, `supabase/PRODUCCION_PRIMER_ADMIN.sql` y `docs/PENDIENTES_PRODUCCION.md`.
 > - **Producción al día:** `ACTIVE_HEALTHY`, 25 migraciones hasta `despacho_por_recuadro` (025).
 >   Avisos de seguridad: ninguno real (las 37 funciones `security definer` son el diseño; las 2
@@ -30,7 +30,8 @@
 
 | Qué | Estado | De quién depende |
 |---|---|---|
-| **Clave de Places en Expo sin comprobar** | 👤 Del dueño, **antes del siguiente build** | Verificar que `EXPO_PUBLIC_GOOGLE_PLACES_KEY` en Expo es la clave `faxi-places`. Si fuera otra, el buscador de direcciones falla con error de permisos en cuanto haya tráfico. Hoy no se nota porque nadie busca direcciones. Detalle: `docs/MAPA_ANDROID.md` |
+| **Clave de Places · solo falta el perfil `production`** | 👤 Del dueño, **antes del siguiente build** | El 11-dic se comprobó: en development y preview el pasajero lleva `faxi-places` ✅. En **production está oculta (Sensitive)** y solo el dueño puede revelarla — y es el perfil que va a la tienda. Si llevara otra clave, el buscador de direcciones falla con error de permisos en cuanto haya tráfico, y hoy no se nota porque nadie busca direcciones. Detalle: `docs/MAPA_ANDROID.md` |
+| ~~Conductor: los refs de Supabase de dev/preview no coinciden con production~~ | **NO ES UN FALLO** · comprobado el 11-dic | el ref que llevan dev/preview es el de **faxi-pruebas** y el de production es el de **faxi**. O sea: los builds de prueba hablan con la base de pruebas y los de producción con producción. **Está como manda la regla 1 de `CLAUDE.md`. No tocar.** |
 | **Twilio** · perfil de cumplimiento sin aprobar (error 20003) | Trancado | Twilio Trust Hub. **Ningún SMS funciona en producción.** Los testers no pueden entrar |
 | ~~**Video de ubicación en segundo plano** (conductor)~~ | **RESUELTO** | Play aceptó el video de YouTube y **aprobó la app el 1-dic**. No hay que grabar ni regrabar nada |
 | **Verificadores del pasajero** · **6 de 12 aceptaron** (11-dic-2026) | Faltan 6 | CEO y Virgilio. 15 invitados. Los 14 días de Google **no han empezado** |
