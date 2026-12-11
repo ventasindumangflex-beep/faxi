@@ -32,13 +32,16 @@
 |---|---|---|
 | **Twilio** · perfil de cumplimiento sin aprobar (error 20003) | Trancado | Twilio Trust Hub. **Ningún SMS funciona en producción.** Los testers no pueden entrar |
 | ~~**Video de ubicación en segundo plano** (conductor)~~ | **RESUELTO** | Play aceptó el video de YouTube y **aprobó la app el 1-dic**. No hay que grabar ni regrabar nada |
-| **Enlace de prueba a los 15 testers** (pasajero) | Enviándose | CEO y Virgilio. Los 14 días no empiezan hasta que acepten 12 |
+| **Verificadores del pasajero** · **6 de 12 aceptaron** (11-dic-2026) | Faltan 6 | CEO y Virgilio. 15 invitados. Los 14 días de Google **no han empezado** |
+| **Verificadores del conductor** · **0 de 12 aceptaron** (11-dic-2026) | Faltan 12 | 15 invitados, **ninguno entró al enlace**. La app está aprobada y publicada, pero nadie la prueba |
 | ~~Mapa: faltaban huellas SHA-1 en la clave de Maps~~ | **RESUELTO el 30-nov** · comprobado en el teléfono: el mapa carga | La app **sí lleva** la clave correcta (`faxi-maps-android-2`, proyecto `faxi-511103`): comprobado en el manifest de la APK de producción. El mapa fallaba porque a esa clave le faltaban las huellas de firma de Play. Ya se añadieron en Google Cloud. **No hizo falta recompilar.** El dueño confirmó el 30-nov que el mapa carga en el Android de pruebas. |
 | ~~Nota anterior: "las apps llevan la clave de Firebase"~~ | **ERA FALSA** | Se dedujo de buscar la clave solo en ASCII dentro de la APK; el manifest de Android guarda el texto en UTF-16, así que la clave de Maps no apareció en esa búsqueda. Corregido el 29-nov-2026. |
 
 **App de pasajeros (com.faxi.app):** publicada en prueba cerrada desde el 17-nov-2026, versión 4 (1.0.0). Ficha completa, 5 capturas, 10 declaraciones. 15 testers en la lista "Probadores". Enlace: `https://play.google.com/apps/testing/com.faxi.app`
 
-**App de conductores (com.faxi.conductor):** versión 5 (1.0.0) subida como borrador y aceptada por Play (firma E8:7B correcta). Ficha completa con 4 capturas. Cuenta demo verificada. **Faltan** las dos declaraciones de ubicación (necesitan el video) y confirmar y enviar la versión.
+**App de conductores (com.faxi.conductor):** **aprobada y publicada por Google el 1-dic-2026**, pista Alpha **activa**, versión 5 (1.0.0), "Disponible para verificadores específicos". Firma E8:7B correcta, ficha completa con 4 capturas, cuenta demo verificada, las dos declaraciones de ubicación aceptadas con el video de YouTube. Enlace de verificadores: `https://play.google.com/apps/testing/com.faxi.conductor`
+
+> **Lo más urgente que le toca al dueño:** repartir ese enlace y que la gente lo **acepte**. Hoy van **0 de 12**. Es gratis, no depende de Twilio y es **lo único que arranca el reloj de los 14 días**.
 
 **Expo:** compilaciones de Android del plan gratis agotadas hasta el **1-dic-2026**. La clave de firma del conductor en Expo sigue siendo la equivocada (EA:B6): hay que corregirla antes del próximo build. El `.aab` actual se firmó por fuera y es válido.
 

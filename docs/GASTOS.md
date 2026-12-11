@@ -94,13 +94,17 @@ US$25, una sola vez, ya pagado. No es gasto recurrente.
 
 ## Alarmas que hay que poner
 
-- **Google Cloud:** **decidido el 11-dic (falta confirmar que quedó puesto).** Presupuesto mensual
-  de **US$0**, o el mínimo que acepte la consola (US$1), con avisos al **50 %, 90 % y 100 %**.
-  Se pone bajo a propósito: hoy el gasto es US$0, así que **el primer centavo avisa**. Un tope de
+- **Google Cloud:** ✅ **HECHO el 11-dic-2026.** Presupuesto **"faxi alerta US$1"**: mensual, de
+  **US$1**, en "Mi cuenta de facturación", tipo **Solo alertas** (no pausa servicios), alcance
+  **todos los proyectos y todos los servicios**. Avisos al **50 % (US$0.50), 90 % (US$0.90) y
+  100 % (US$1.00)**, por correo a los administradores de facturación. Hoy marca **$0.00 de $1.00**.
+  Se puso bajo a propósito: el gasto es US$0, así que **el primer centavo avisa**. Un tope de
   US$100 no serviría de alarma — solo sonaría cuando Maps ya se hubiera comido el techo del mes.
   > **Un presupuesto de Google Cloud NO corta el gasto.** Solo manda un correo. Es una alarma, no
   > un tope. Lo único que de verdad impide gastar de más en Maps es una **cuota por API**, que es
   > otra cosa y no está puesta.
+- **Cuota por API en Maps:** **pendiente y sin decidir.** Es el único tope real. No está puesta y
+  no se ha acordado ponerla. No darla por hecha.
 - **Twilio:** revisar el saldo y poner un tope cuando empiece a enviar mensajes.
 - **Claude:** comprobar con `/usage` que los créditos de uso están apagados (o su límite en US$0).
   Es la única alarma de esta lista que, bien puesta, hace imposible pasarse.
