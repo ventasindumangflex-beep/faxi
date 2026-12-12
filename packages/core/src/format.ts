@@ -20,11 +20,20 @@ export function fmtDate(iso?: string | null) {
 }
 
 /** Normaliza un número dominicano a E.164 (+1809…). Devuelve null si no es válido. */
+/**
+ * Normaliza un número dominicano a formato E.164 (+1809…). Devuelve null si no lo es.
+ *
+ * SOLO acepta República Dominicana (809, 829, 849). No es un capricho: cada SMS que se
+ * manda se cobra, y el fraude de "SMS pumping" consiste justamente en meter números de
+ * países caros para que la víctima pague los códigos. faxi opera solo en Santo Domingo,
+ * así que un número de otro país no puede ser un usuario legítimo.
+ * La defensa de verdad son las Geo Permissions de Twilio (solo RD); esto es la primera
+ * puerta, para que la app no gaste ni un SMS en un número que nunca va a usar faxi.
+ */
 export function normalizePhoneDO(input: string): string | null {
   const digits = input.replace(/\D/g, '');
   if (digits.length === 10 && /^(809|829|849)/.test(digits)) return '+1' + digits;
   if (digits.length === 11 && /^1(809|829|849)/.test(digits)) return '+' + digits;
-  if (input.trim().startsWith('+') && digits.length >= 10 && digits.length <= 15) return '+' + digits;
   return null;
 }
 

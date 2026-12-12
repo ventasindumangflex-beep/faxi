@@ -5,6 +5,20 @@ import { Banner, Brand, Button, Field, Header, Row, Screen, T } from './componen
 import { c, f, r } from './tokens';
 import { useTheme } from './theme';
 
+/**
+ * Cuenta atrás en segundos. Se usa para no dejar pedir códigos SMS en ráfaga:
+ * cada SMS se cobra, así que un botón sin enfriamiento es dinero tirado.
+ */
+export function useCooldown(seconds = 30) {
+  const [left, setLeft] = useState(0);
+  useEffect(() => {
+    if (left <= 0) return;
+    const h = setTimeout(() => setLeft((s) => s - 1), 1000);
+    return () => clearTimeout(h);
+  }, [left]);
+  return { left, start: () => setLeft(seconds), active: left > 0 };
+}
+
 export function PhoneLogin({ role, title, subtitle, brandSuffix, termsUrl, privacyUrl, onSent }: {
   role: 'PASSENGER' | 'DRIVER'; title: string; subtitle: string; brandSuffix?: string;
   termsUrl: string; privacyUrl: string; onSent: (phone: string) => void;
@@ -13,12 +27,14 @@ export function PhoneLogin({ role, title, subtitle, brandSuffix, termsUrl, priva
   const [raw, setRaw] = useState('');
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const cooldown = useCooldown(30);
 
   async function send() {
+    if (busy || cooldown.active) return;        // sin esto, cada toque es un SMS cobrado
     const phone = normalizePhoneDO(raw);
-    if (!phone) { setErr('Escribe un número válido, por ejemplo 809 555 1234.'); return; }
+    if (!phone) { setErr('Escribe un número dominicano válido, por ejemplo 809 555 1234.'); return; }
     setBusy(true); setErr(null);
-    try { await auth.sendOtp(phone, role); onSent(phone); }
+    try { await auth.sendOtp(phone, role); cooldown.start(); onSent(phone); }
     catch (e: any) { setErr(e.message); }
     finally { setBusy(false); }
   }
@@ -41,7 +57,9 @@ export function PhoneLogin({ role, title, subtitle, brandSuffix, termsUrl, priva
           </View>
         </Row>
         {err ? <Banner text={err} /> : null}
-        <Button title="Recibir código por SMS" onPress={send} loading={busy} />
+        <Button
+          title={cooldown.active ? `Espera ${cooldown.left} s para pedir otro código` : 'Recibir código por SMS'}
+          onPress={send} loading={busy} disabled={cooldown.active} />
         <T v="caption">Al continuar aceptas los términos y la política de privacidad de faxi. Pueden aplicar cargos de SMS de tu operador.</T>
         <LegalLinks termsUrl={termsUrl} privacyUrl={privacyUrl} />
       </View>
@@ -65,13 +83,11 @@ export function OtpVerify({ phone, role, onBack }: { phone: string; role: 'PASSE
   const [code, setCode] = useState('');
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [wait, setWait] = useState(30);
+  const [resending, setResending] = useState(false);
+  const cooldown = useCooldown(30);
 
-  useEffect(() => {
-    if (wait <= 0) return;
-    const h = setTimeout(() => setWait((w) => w - 1), 1000);
-    return () => clearTimeout(h);
-  }, [wait]);
+  // Al entrar ya se mandó un código desde la pantalla anterior: el enfriamiento arranca aquí.
+  useEffect(() => { cooldown.start(); }, []);
 
   async function verify(value = code) {
     if (value.length !== 6) return;
@@ -82,8 +98,11 @@ export function OtpVerify({ phone, role, onBack }: { phone: string; role: 'PASSE
   useEffect(() => { if (code.length === 6) verify(code); }, [code]);
 
   async function resend() {
-    setErr(null);
-    try { await auth.sendOtp(phone, role); setWait(30); } catch (e: any) { setErr(e.message); }
+    if (resending || cooldown.active) return;   // sin esto, un doble toque son dos SMS cobrados
+    setResending(true); setErr(null);
+    try { await auth.sendOtp(phone, role); cooldown.start(); }
+    catch (e: any) { setErr(e.message); }
+    finally { setResending(false); }
   }
 
   return (
@@ -98,7 +117,8 @@ export function OtpVerify({ phone, role, onBack }: { phone: string; role: 'PASSE
         style={{ fontSize: 28, letterSpacing: 10, textAlign: 'center', fontFamily: f.black, height: 64 }} />
       {err ? <Banner text={err} /> : null}
       <Button title="Verificar" onPress={() => verify()} loading={busy} disabled={code.length !== 6} />
-      <Button title={wait > 0 ? `Reenviar código en ${wait} s` : 'Reenviar código'} variant="outline" disabled={wait > 0} onPress={resend} />
+      <Button title={cooldown.active ? `Reenviar código en ${cooldown.left} s` : 'Reenviar código'}
+        variant="outline" disabled={cooldown.active} loading={resending} onPress={resend} />
     </Screen>
   );
 }

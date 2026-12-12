@@ -175,3 +175,45 @@ Mientras no haya que compilar varias veces por semana, no hace falta pagar.
 
 Los pasos 2 y 3 los tiene que hacer el dueño o el agente del navegador: son cambios de facturación y
 de dominio, fuera de lo que yo puedo tocar.
+
+---
+
+## Defensa contra el fraude de SMS · hecho en código el 12-dic-2026
+
+El riesgo no es que los usuarios gasten: es que **alguien ajeno gaste por ti**. El fraude se llama
+*SMS pumping* y funciona así: el atacante mete números de países caros en la pantalla de registro,
+tu app pide el código, y tú pagas cada SMS. No hace falta que nadie se registre.
+
+**Tres puertas. Dos ya están puestas en el código; la tercera es del dueño.**
+
+### 1 · Solo números dominicanos · ✅ hecho
+
+`packages/core/src/format.ts` aceptaba **cualquier número internacional** si empezaba por `+` y
+tenía entre 10 y 15 dígitos. Un `+880…` de Bangladés pasaba y se le mandaba un SMS.
+
+Ahora solo pasan **809, 829 y 849**. faxi opera en Santo Domingo y cobra en efectivo: un número de
+otro país no puede ser un usuario legítimo. Comprobado con 9 casos: los dominicanos (con y sin el
+`1`, con y sin `+`) pasan; Bangladés, España y Estados Unidos se rechazan.
+
+### 2 · Enfriamiento de 30 s entre códigos · ✅ hecho
+
+El botón "Recibir código por SMS" (`packages/ui/src/auth.tsx`) **no tenía ninguna espera**. Cada
+toque era un SMS cobrado: diez toques, diez SMS. El de "Reenviar" sí tenía cuenta atrás, pero sin
+guarda contra el doble toque, así que un toque doble mandaba dos.
+
+Ahora los dos usan el mismo `useCooldown(30)`, con el botón deshabilitado y la cuenta atrás visible.
+Cubre **las dos apps**: pasajero y conductor comparten estos componentes.
+
+### 3 · Geo Permissions en Twilio · 👤 PENDIENTE, del dueño
+
+Las dos puertas de arriba están en la app, y **una app se puede saltar**: quien sepa lo que hace
+llama a la API de Supabase directamente, sin pasar por la pantalla. La única defensa que no se
+puede evitar está en Twilio.
+
+**Console → Messaging → Settings → Geo Permissions → dejar solo República Dominicana.**
+
+No se puede hacer por API (Twilio lo prohíbe por seguridad) y solo lo puede hacer el dueño o un
+administrador de la cuenta. **Hay que ponerlo antes del primer SMS**, no después.
+
+Conviene además revisar el límite de SMS por hora en Supabase (Authentication → Rate Limits), que
+es el tope del lado del servidor.
